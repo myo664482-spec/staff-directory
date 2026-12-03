@@ -3,335 +3,425 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thaw Tar Win Construction Co., Ltd - Staff Phone Directory</title>
+    <title>သော်တာဝင်း ဆောက်လုပ်ရေး ကုမ္ပဏီလီမိတက် - ဝန်ထမ်းဖုန်းနံပါတ်စာရင်း</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: sans-serif; background: #f4f7f6; margin: 0; padding: 10px; color: #333; }
-        .container { max-width: 600px; margin: auto; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        h2 { text-align: center; color: #2c3e50; font-size: 20px; margin-bottom: 5px; }
-        p.subtitle { text-align: center; color: #7f8c8d; font-size: 14px; margin-top: 0; }
-        input { width: 100%; padding: 10px; margin-bottom: 15px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
-        th { background-color: #2c3e50; color: white; }
-        a.tel-link { color: #2980b9; text-decoration: none; font-weight: bold; background: #e8f4f8; padding: 6px 10px; border-radius: 5px; display: inline-block; margin: 2px 0; }
-        a.tel-link:hover { background: #d0e8f2; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Sans Myanmar', 'Pyidaungsu', sans-serif;
+            background: #f4f7f6;
+            margin: 0;
+            padding: 10px;
+            color: #333;
+            line-height: 1.45;
+        }
+        .container {
+            max-width: 720px;
+            margin: auto;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 18px;
+            margin: 0 0 4px 0;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 13px;
+            margin: 0 0 14px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: inherit;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px 8px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13.5px;
+            vertical-align: middle;
+        }
+        th {
+            background-color: #2c3e50;
+            color: white;
+            white-space: nowrap;
+        }
+        td:first-child, th:first-child {
+            text-align: center;
+            width: 42px;
+        }
+        .staff-name {
+            display: block;
+            font-weight: 700;
+            color: #1e293b;
+            white-space: nowrap;
+        }
+        .staff-role {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+        .phone-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: flex-start;
+        }
+        a.tel-link {
+            color: #2980b9;
+            text-decoration: none;
+            font-weight: 700;
+            background: #e8f4f8;
+            padding: 5px 9px;
+            border-radius: 5px;
+            display: inline-block;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        a.tel-link:hover {
+            background: #d0e8f2;
+        }
+        @media (max-width: 480px) {
+            body { padding: 6px; }
+            .container { padding: 10px; }
+            th, td { padding: 8px 6px; font-size: 13px; }
+            .staff-name { font-size: 13.5px; }
+            .staff-role { font-size: 11.5px; }
+            a.tel-link { font-size: 12.5px; padding: 5px 8px; }
+        }
     </style>
 </head>
 <body>
 <div class="container">
-    <h2>Thaw Tar Win Construction Co., Ltd</h2>
-    <p class="subtitle">ဝန်ထမ်းများ၏ ဖုန်းနံပါတ်စာရင်း (Meikhtila Diversion Toll Gate)</p>
-    <input type="text" id="searchInput" placeholder="နာမည် သို့မဟုတ် ရာထူးဖြင့် ရှာရန်..." onkeyup="searchTable()">
+    <h2>သော်တာဝင်း ဆောက်လုပ်ရေး ကုမ္ပဏီလီမိတက်</h2>
+    <p class="subtitle">ဝန်ထမ်းများ၏ ဖုန်းနံပါတ်စာရင်း (မိတ္ထီလာမြို့ရှောင်တိုးဂိတ်)</p>
+    <input type="text" id="searchInput" placeholder="နာမည် သို့မဟုတ် ရာထူးဖြင့် ရှာရန်..." oninput="searchTable()" onkeyup="searchTable()">
     <table id="staffTable">
         <thead>
             <tr>
                 <th>စဉ်</th>
-                <th>အမည် & ရာထူး</th>
+                <th>အမည် &amp; ရာထူး</th>
                 <th>ဖုန်းနံပါတ်များ</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td>1</td>
-                <td><strong>Ms.Saw Thida</strong><br><small style="color:gray;">Ass Manager</small></td>
-                <td><a class="tel-link" href="tel:09951944446">📞 09-951944446</a></td>
+                <td><span class="staff-name">ဒေါ်စောသီတာ</span><span class="staff-role">လ.ထ မန်နေဂျာ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09951944446">📞 09-951944446</a></div></td>
             </tr>
             <tr>
                 <td>2</td>
-                <td><strong>Mr.Aung Myo Thu</strong><br><small style="color:gray;">Super- Chief</small></td>
-                <td><a class="tel-link" href="tel:09786323226">📞 09-786323226</a> <a class="tel-link" href="tel:09989280410">📞 09-989280410</a></td>
+                <td><span class="staff-name">ဦးအောင်မျိုးသူ</span><span class="staff-role">ကြီးကြပ်ရေးမှူးချုပ်</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09786323226">📞 09-786323226</a><a class="tel-link" href="tel:09989280410">📞 09-989280410</a></div></td>
             </tr>
             <tr>
                 <td>3</td>
-                <td><strong>Mr.Myo Min Htun</strong><br><small style="color:gray;">Supervisor</small></td>
-                <td><a class="tel-link" href="tel:09682926776">📞 09-682926776</a></td>
+                <td><span class="staff-name">ဦးမျိုးမင်းထွန်း</span><span class="staff-role">ကြီးကြပ်ရေးမှူး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09682926776">📞 09-682926776</a></div></td>
             </tr>
             <tr>
                 <td>4</td>
-                <td><strong>Mr.Myo Min Thu</strong><br><small style="color:gray;">Supervisor</small></td>
-                <td><a class="tel-link" href="tel:09974417039">📞 09-974417039</a></td>
+                <td><span class="staff-name">ဦးမျိုးမင်းသူ</span><span class="staff-role">ကြီးကြပ်ရေးမှူး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09974417039">📞 09-974417039</a></div></td>
             </tr>
             <tr>
                 <td>5</td>
-                <td><strong>Mr.Moe Zaw Aung</strong><br><small style="color:gray;">Supervisor</small></td>
-                <td><a class="tel-link" href="tel:09445920484">📞 09-445920484</a> <a class="tel-link" href="tel:09951516346">📞 09-951516346</a></td>
+                <td><span class="staff-name">ဦးမိုးဇော်အောင်</span><span class="staff-role">ကြီးကြပ်ရေးမှူး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09445920484">📞 09-445920484</a><a class="tel-link" href="tel:09951516346">📞 09-951516346</a></div></td>
             </tr>
             <tr>
                 <td>6</td>
-                <td><strong>Mr.Ye Lin Soe</strong><br><small style="color:gray;">Supervisor</small></td>
-                <td><a class="tel-link" href="tel:09670998449">📞 09-670998449</a> <a class="tel-link" href="tel:09256253266">📞 09-256253266</a></td>
+                <td><span class="staff-name">ဦးရဲလင်းစိုး</span><span class="staff-role">ကြီးကြပ်ရေးမှူး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09670998449">📞 09-670998449</a><a class="tel-link" href="tel:09256253266">📞 09-256253266</a></div></td>
             </tr>
             <tr>
                 <td>7</td>
-                <td><strong>Ms.Thida Phyo</strong><br><small style="color:gray;">IT</small></td>
-                <td><a class="tel-link" href="tel:09965350695">📞 09-965350695</a></td>
+                <td><span class="staff-name">ဒေါ်သီတာဖြိုး</span><span class="staff-role">အော်ပရေတာ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09965350695">📞 09-965350695</a></div></td>
             </tr>
             <tr>
                 <td>8</td>
-                <td><strong>Ms.Yee Mon Zaw</strong><br><small style="color:gray;">IT</small></td>
-                <td><a class="tel-link" href="tel:09783659926">📞 09-783659926</a></td>
+                <td><span class="staff-name">ဒေါ်ရီမွန်ဇော်</span><span class="staff-role">အော်ပရေတာ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09783659926">📞 09-783659926</a></div></td>
             </tr>
             <tr>
                 <td>9</td>
-                <td><strong>Ms.Aye Moh Moh</strong><br><small style="color:gray;">IT</small></td>
-                <td><a class="tel-link" href="tel:09662386906">📞 09-662386906</a> <a class="tel-link" href="tel:09895875356">📞 09-895875356</a></td>
+                <td><span class="staff-name">ဒေါ်အေးမို့မို့</span><span class="staff-role">အော်ပရေတာ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09662386906">📞 09-662386906</a><a class="tel-link" href="tel:09895875356">📞 09-895875356</a></div></td>
             </tr>
             <tr>
                 <td>10</td>
-                <td><strong>Mr.Htet Akar Soe</strong><br><small style="color:gray;">IT</small></td>
-                <td><a class="tel-link" href="tel:09986281461">📞 09-986281461</a> <a class="tel-link" href="tel:09759213643">📞 09-759213643</a></td>
+                <td><span class="staff-name">ဦးထက်အာကာစိုး</span><span class="staff-role">အော်ပရေတာ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09986281461">📞 09-986281461</a><a class="tel-link" href="tel:09759213643">📞 09-759213643</a></div></td>
             </tr>
             <tr>
                 <td>11</td>
-                <td><strong>Ms.Zar Zar Win</strong><br><small style="color:gray;">Senior Admin Staff</small></td>
-                <td><a class="tel-link" href="tel:09696589755">📞 09-696589755</a> <a class="tel-link" href="tel:092201603">📞 09-2201603</a></td>
+                <td><span class="staff-name">ဒေါ်ဇာဇာဝင်း</span><span class="staff-role">ရုံးစာရေးမစီနီယာ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09696589755">📞 09-696589755</a><a class="tel-link" href="tel:092201603">📞 09-2201603</a></div></td>
             </tr>
             <tr>
                 <td>12</td>
-                <td><strong>Ms.War War Aung</strong><br><small style="color:gray;">Admin Staff</small></td>
-                <td><a class="tel-link" href="tel:09891764971">📞 09-891764971</a> <a class="tel-link" href="tel:09662040963">📞 09-662040963</a></td>
+                <td><span class="staff-name">ဒေါ်ဝါဝါအောင်</span><span class="staff-role">ရုံးစာရေးမ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09891764971">📞 09-891764971</a><a class="tel-link" href="tel:09662040963">📞 09-662040963</a></div></td>
             </tr>
             <tr>
                 <td>13</td>
-                <td><strong>Ms.Yin Yin Myint</strong><br><small style="color:gray;">Admin Staff</small></td>
-                <td><a class="tel-link" href="tel:09684339051">📞 09-684339051</a></td>
+                <td><span class="staff-name">ဒေါ်ယဉ်ယဉ်မြင့်</span><span class="staff-role">ရုံးစာရေးမ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09684339051">📞 09-684339051</a></div></td>
             </tr>
             <tr>
                 <td>14</td>
-                <td><strong>Mr.Tin Myo Htun</strong><br><small style="color:gray;">Admin Staff</small></td>
-                <td><a class="tel-link" href="tel:09667394850">📞 09-667394850</a></td>
+                <td><span class="staff-name">ဦးတင်မျိုးထွန်း</span><span class="staff-role">ရုံးစာရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09667394850">📞 09-667394850</a></div></td>
             </tr>
             <tr>
                 <td>15</td>
-                <td><strong>Ms.Nway Mar Oo</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09688610822">📞 09-688610822</a></td>
+                <td><span class="staff-name">ဒေါ်နွေမာဦး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09688610822">📞 09-688610822</a></div></td>
             </tr>
             <tr>
                 <td>16</td>
-                <td><strong>Mr.Tin Lin Htun</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09950506727">📞 09-950506727</a></td>
+                <td><span class="staff-name">ဦးတင်လင်းထွန်း</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09950506727">📞 09-950506727</a></div></td>
             </tr>
             <tr>
                 <td>17</td>
-                <td><strong>Mr.Myo Min Thu</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09671677055">📞 09-671677055</a></td>
+                <td><span class="staff-name">ဦးမျိုးမင်းသူ</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09671677055">📞 09-671677055</a></div></td>
             </tr>
             <tr>
                 <td>18</td>
-                <td><strong>Ms.Tin Swe Oo</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09660931241">📞 09-660931241</a></td>
+                <td><span class="staff-name">ဒေါ်တင်ဆွေဦး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09660931241">📞 09-660931241</a></div></td>
             </tr>
             <tr>
                 <td>19</td>
-                <td><strong>Mr.Hein Htet Aung</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09689260192">📞 09-689260192</a></td>
+                <td><span class="staff-name">ဦးဟိန်းထက်အောင်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09689260192">📞 09-689260192</a></div></td>
             </tr>
             <tr>
                 <td>20</td>
-                <td><strong>Mr.Naing Win Aung</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09965729419">📞 09-965729419</a> <a class="tel-link" href="tel:09444333864">📞 09-444333864</a></td>
+                <td><span class="staff-name">ဦးနိုင်ဝင်းအောင်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09965729419">📞 09-965729419</a><a class="tel-link" href="tel:09444333864">📞 09-444333864</a></div></td>
             </tr>
             <tr>
                 <td>21</td>
-                <td><strong>Ms.Hnin Yu Wai</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09683383601">📞 09-683383601</a> <a class="tel-link" href="tel:09402069976">📞 09-402069976</a></td>
+                <td><span class="staff-name">ဒေါ်နှင်းယုဝေ</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09683383601">📞 09-683383601</a><a class="tel-link" href="tel:09402069976">📞 09-402069976</a></div></td>
             </tr>
             <tr>
                 <td>22</td>
-                <td><strong>Mr.Zaw Zaw</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09662040963">📞 09-662040963</a></td>
+                <td><span class="staff-name">ဦးဇော်ဇော်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09662040963">📞 09-662040963</a></div></td>
             </tr>
             <tr>
                 <td>23</td>
-                <td><strong>Ms.Thandar Htun</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09668703617">📞 09-668703617</a></td>
+                <td><span class="staff-name">ဒေါ်သန္တာထွန်း</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09668703617">📞 09-668703617</a></div></td>
             </tr>
             <tr>
                 <td>24</td>
-                <td><strong>Ms.Nay Chi Htet Khaing</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09699287796">📞 09-699287796</a> </td>                                                                  
-                                                                                
+                <td><span class="staff-name">ဒေါ်နေခြည်ထက်ခိုင်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09699287796">📞 09-699287796</a></div></td>
             </tr>
             <tr>
                 <td>25</td>
-                <td><strong>Mr.Aung Lwin Moe</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09952046912">📞 09-952046912</a> <a class="tel-link" href="tel:09687872055">📞 09-687872055</a></td>
+                <td><span class="staff-name">ဦးအောင်လွင်မိုး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09952046912">📞 09-952046912</a><a class="tel-link" href="tel:09687872055">📞 09-687872055</a></div></td>
             </tr>
             <tr>
                 <td>26</td>
-                <td><strong>Mr.Myo Thiha Kyaw</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09699092961">📞 09-699092961</a></td>
+                <td><span class="staff-name">ဦးမျိုးသီဟကျော်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09699092961">📞 09-699092961</a></div></td>
             </tr>
             <tr>
                 <td>27</td>
-                <td><strong>Mr.Ngwe Min Pike Soe</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09673522912">📞 09-673522912</a></td>
+                <td><span class="staff-name">ဦးငွေမင်းပိုက်စိုး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09673522912">📞 09-673522912</a></div></td>
             </tr>
             <tr>
                 <td>28</td>
-                <td><strong>Mr.Nay Ye Htet</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09650867751">📞 09-650867751</a></td>
+                <td><span class="staff-name">ဦးနေရဲထက်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09650867751">📞 09-650867751</a></div></td>
             </tr>
             <tr>
                 <td>29</td>
-                <td><strong>Ms.Chaw Su Ma</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09691785933">📞 09-691785933</a></td>
+                <td><span class="staff-name">ဒေါ်ချောစုမ</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09691785933">📞 09-691785933</a></div></td>
             </tr>
             <tr>
                 <td>30</td>
-                <td><strong>Ms.Aye Aye Phyo</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09671830385">📞 09-671830385</a></td>
+                <td><span class="staff-name">ဒေါ်အေးအေးဖြိုး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09671830385">📞 09-671830385</a></div></td>
             </tr>
             <tr>
                 <td>31</td>
-                <td><strong>Ms.Wint War Aung</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09987504261">📞 09-987504261</a></td>
+                <td><span class="staff-name">ဒေါ်ဝင့်ဝါအောင်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09987504261">📞 09-987504261</a></div></td>
             </tr>
             <tr>
                 <td>32</td>
-                <td><strong>Ms.Thit Thit</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09660929823">📞 09-660929823</a> <a class="tel-link" href="tel:09979266343">📞 09-979266343</a></td>
+                <td><span class="staff-name">ဒေါ်သစ်သစ်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09660929823">📞 09-660929823</a><a class="tel-link" href="tel:09979266343">📞 09-979266343</a></div></td>
             </tr>
             <tr>
                 <td>33</td>
-                <td><strong>Ms.Lwin Lwin Aye</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09697431705">📞 09-697431705</a></td>
+                <td><span class="staff-name">ဒေါ်လွင်လွင်အေး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09697431705">📞 09-697431705</a></div></td>
             </tr>
             <tr>
                 <td>34</td>
-                <td><strong>Ms.Yadanar Soe</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09672533399">📞 09-672533399</a></td>
+                <td><span class="staff-name">ဒေါ်ရတနာစိုး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09672533399">📞 09-672533399</a></div></td>
             </tr>
             <tr>
                 <td>35</td>
-                <td><strong>Ms.Hunny Soe</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09989167731">📞 09-989167731</a></td>
+                <td><span class="staff-name">ဒေါ်ဟန်နီစိုး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09989167731">📞 09-989167731</a></div></td>
             </tr>
             <tr>
                 <td>36</td>
-                <td><strong>Mr.Si Thu</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09941861627">📞 09-941861627</a></td>
+                <td><span class="staff-name">ဦးစည်သူ</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09941861627">📞 09-941861627</a></div></td>
             </tr>
             <tr>
                 <td>37</td>
-                <td><strong>Ms.Thida Hlaing</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09666721750">📞 09-666721750</a></td>
+                <td><span class="staff-name">ဒေါ်သီတာလှိုင်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09666721750">📞 09-666721750</a></div></td>
             </tr>
             <tr>
                 <td>38</td>
-                <td><strong>Ms.Moe Moe Khaing</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09689832921">📞 09-689832921</a></td>
+                <td><span class="staff-name">ဒေါ်မိုးမိုးခိုင်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09689832921">📞 09-689832921</a></div></td>
             </tr>
             <tr>
                 <td>39</td>
-                <td><strong>Ms.Tharaphi Moe</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09676156606">📞 09-676156606</a></td>
+                <td><span class="staff-name">ဒေါ်သရဖီမိုး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09676156606">📞 09-676156606</a></div></td>
             </tr>
             <tr>
                 <td>40</td>
-                <td><strong>Mr.Aung Moe Hein</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09968149416">📞 09-968149416</a></td>
+                <td><span class="staff-name">ဦးအောင်မိုးဟိန်း</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09968149416">📞 09-968149416</a></div></td>
             </tr>
             <tr>
                 <td>41</td>
-                <td><strong>Ms.Aye Aye Nyein</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09684057566">📞 09-684057566</a> <a class="tel-link" href="tel:09684660315">📞 09-684660315</a></td>
+                <td><span class="staff-name">ဒေါ်အေးအေးငြိမ်း</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09684057566">📞 09-684057566</a><a class="tel-link" href="tel:09684660315">📞 09-684660315</a></div></td>
             </tr>
             <tr>
                 <td>42</td>
-                <td><strong>Mr.Ko Ko Htwe</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link" href="tel:09977306761">📞 09-977306761</a></td>
+                <td><span class="staff-name">ဦးကိုကိုထွေး</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09977306761">📞 09-977306761</a></div></td>
             </tr>
             <tr>
                 <td>43</td>
-                <td><strong>Mr.Myo Win Zaw</strong><br><small style="color:gray;">Toll Collector</small></td>
-                <td><a class="tel-link"
-                href="tel:09986694458">📞 09-986694458</a></td>
+                <td><span class="staff-name">ဦးမျိုးဝင်းဇော်</span><span class="staff-role">ငွေကောက်ဝန်ထမ်း</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09986694458">📞 09-986694458</a></div></td>
             </tr>
             <tr>
                 <td>44</td>
-                <td><strong>Mr.Htun Win Aung</strong><br><small style="color:gray;">Super-Security</small></td>
-                <td><a class="tel-link" href="tel:09788755574">📞 09-788755574</a></td>
+                <td><span class="staff-name">ဦးထွန်းဝင်းအောင်</span><span class="staff-role">လုံခြုံရေးတာဝန်ခံ</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09788755574">📞 09-788755574</a></div></td>
             </tr>
             <tr>
                 <td>45</td>
-                <td><strong>Mr.Nyunt Myint</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09950506727">📞 09-950506727</a></td>
+                <td><span class="staff-name">ဦးညွန့်မြင့်</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09950506727">📞 09-950506727</a></div></td>
             </tr>
             <tr>
                 <td>46</td>
-                <td><strong>Mr.Zin Ko Ko Aung</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09689126122">📞 09-689126122</a></td>
+                <td><span class="staff-name">ဦးဇင်ကိုကိုအောင်</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09689126122">📞 09-689126122</a></div></td>
             </tr>
             <tr>
                 <td>47</td>
-                <td><strong>Mr.Han Zaw Htun</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09942322168">📞 09-942322168</a> <a class="tel-link" href="tel:09668959567">📞 09-668959567</a></td>
+                <td><span class="staff-name">ဦးဟန်ဇော်ထွန်း</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09942322168">📞 09-942322168</a><a class="tel-link" href="tel:09668959567">📞 09-668959567</a></div></td>
             </tr>
             <tr>
                 <td>48</td>
-                <td><strong>Mr.Kyaw Khaing Win</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09679846726">📞 09-679846726</a></td>
+                <td><span class="staff-name">ဦးကျော်ခိုင်ဝင်း</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09679846726">📞 09-679846726</a></div></td>
             </tr>
             <tr>
                 <td>49</td>
-                <td><strong>Mr.Zin Htun Aung</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09986217333">📞 09-986217333</a></td>
+                <td><span class="staff-name">ဦးဇင်ထွန်းအောင်</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09986217333">📞 09-986217333</a></div></td>
             </tr>
             <tr>
                 <td>50</td>
-                <td><strong>Mr.Zaw Hlaing Oo</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09662603214">📞 09-662603214</a> <a class="tel-link" href="tel:09451112135">📞 09-451112135</a></td>
+                <td><span class="staff-name">ဦးဇော်လှိုင်ဦး</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09662603214">📞 09-662603214</a><a class="tel-link" href="tel:09451112135">📞 09-451112135</a></div></td>
             </tr>
             <tr>
                 <td>51</td>
-                <td><strong>Mr.Thein Zan</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09699834110">📞 09-699834110</a> <a class="tel-link" href="tel:09960561001">📞 09-960561001</a></td>
+                <td><span class="staff-name">ဦးသိန်းဇံ</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09699834110">📞 09-699834110</a><a class="tel-link" href="tel:09960561001">📞 09-960561001</a></div></td>
             </tr>
             <tr>
                 <td>52</td>
-                <td><strong>Mr.Ko Ko Myint</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09660982202">📞 09-660982202</a></td>
+                <td><span class="staff-name">ဦးကိုကိုမြင့်</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09660982202">📞 09-660982202</a></div></td>
             </tr>
             <tr>
                 <td>53</td>
-                <td><strong>Mr.Thein Min Htun</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09680532701">📞 09-680532701</a></td>
+                <td><span class="staff-name">ဦးသိန်းမင်းထွန်း</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09680532701">📞 09-680532701</a></div></td>
             </tr>
             <tr>
                 <td>54</td>
-                <td><strong>Mr.Hla Myo Thant</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09666433541">📞 09-666433541</a></td>
+                <td><span class="staff-name">ဦးလှမျိုးသန့်</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09666433541">📞 09-666433541</a></div></td>
             </tr>
             <tr>
                 <td>55</td>
-                <td><strong>Mr.Thein Hteik Soe</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09662603214">📞 09-662603214</a></td>
+                <td><span class="staff-name">ဦးသိန်းထိုက်စိုး</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09662603214">📞 09-662603214</a></div></td>
             </tr>
             <tr>
                 <td>56</td>
-                <td><strong>Mr.Zin Ko Ko Lwin</strong><br><small style="color:gray;">Security</small></td>
-                <td><a class="tel-link" href="tel:09671422783">📞 09-671422783</a></td>
+                <td><span class="staff-name">ဦးဇင်ကိုကိုလွင်</span><span class="staff-role">လုံခြုံရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09671422783">📞 09-671422783</a></div></td>
             </tr>
             <tr>
                 <td>57</td>
-                <td><strong>Ms.Shwe Sin Ei</strong><br><small style="color:gray;">Cleaner</small></td>
-                <td><a class="tel-link" href="tel:09668524441">📞 09-668524441</a></td>
+                <td><span class="staff-name">ဒေါ်ရွှေစင်အိ</span><span class="staff-role">သန့်ရှင်းရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09668524441">📞 09-668524441</a></div></td>
             </tr>
             <tr>
                 <td>58</td>
-                <td><strong>Ms.Zin Mar Htun</strong><br><small style="color:gray;">Cleaner</small></td>
-                <td><a class="tel-link" href="tel:09660137557">📞 09-660137557</a></td>
+                <td><span class="staff-name">ဒေါ်ဇင်မာထွန်း</span><span class="staff-role">သန့်ရှင်းရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09660137557">📞 09-660137557</a></div></td>
             </tr>
             <tr>
                 <td>59</td>
-                <td><strong>Ms.Thein Htay</strong><br><small style="color:gray;">Cleaner</small></td>
-                <td><a class="tel-link" href="tel:09688614816">📞 09-688614816</a></td>
+                <td><span class="staff-name">ဒေါ်သိန်းဌေး</span><span class="staff-role">သန့်ရှင်းရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09688614816">📞 09-688614816</a></div></td>
             </tr>
             <tr>
                 <td>60</td>
-                <td><strong>Ms.Win Thidar</strong><br><small style="color:gray;">Cleaner</small></td>
-                <td><a class="tel-link" href="tel:09693484537">📞 09-693484537</a></td>
+                <td><span class="staff-name">ဒေါ်ဝင်းသီတာ</span><span class="staff-role">သန့်ရှင်းရေး</span></td>
+                <td><div class="phone-group"><a class="tel-link" href="tel:09693484537">📞 09-693484537</a></div></td>
             </tr>
         </tbody>
     </table>
@@ -339,16 +429,17 @@
 
 <script>
 function searchTable() {
-    var input, filter, table, tr, td, i, txtValue;
+    var input, filter, table, tr, tdName, tdPhone, i, txtValue;
     input = document.getElementById("searchInput");
-    filter = input.value.toUpperCase();
+    filter = (input.value || "").trim().toLowerCase();
     table = document.getElementById("staffTable");
     tr = table.getElementsByTagName("tr");
     for (i = 1; i < tr.length; i++) {
         tdName = tr[i].getElementsByTagName("td")[1];
+        tdPhone = tr[i].getElementsByTagName("td")[2];
         if (tdName) {
-            txtValue = tdName.textContent || tdName.innerText;
-            if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            txtValue = ((tdName.textContent || tdName.innerText) + " " + (tdPhone ? (tdPhone.textContent || tdPhone.innerText) : "")).toLowerCase();
+            if (!filter || txtValue.indexOf(filter) > -1) {
                 tr[i].style.display = "";
             } else {
                 tr[i].style.display = "none";
